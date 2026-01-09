@@ -8,6 +8,11 @@
       "Kriss\\ComposerAssetsPlugin\\": "src/"
     }
   },
+  "autoload-dev": {
+    "psr-4": {
+      "Kriss\\ComposerAssetsPlugin\\Tests\\": "tests/"
+    }
+  },
   "authors": [
     {
       "name": "kriss",
@@ -19,10 +24,20 @@
     "composer-plugin-api": "^2.0"
   },
   "require-dev": {
-    "composer/composer": "^2.6"
+    "composer/composer": "^2.6",
+    "pestphp/pest": "^2.0",
+    "mockery/mockery": "^1.6"
+  },
+  "scripts": {
+    "test": "pest"
   },
   "extra": {
     "class": "Kriss\\ComposerAssetsPlugin\\Plugin",
     "plugin-optional": true
+  },
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
   }
 }

@@ -20,7 +20,7 @@ class DownloadCommand extends BaseCommand
     /**
      * @inheritDoc
      */
-    protected function execute(InputInterface $input, OutputInterface $output)
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         (new AssetDownloader($this->requireComposer(), $this->getIO(), new Filesystem()))->handle();
 
