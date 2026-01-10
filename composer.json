@@ -29,7 +29,10 @@
     "mockery/mockery": "^1.6"
   },
   "scripts": {
-    "test": "pest"
+    "test": "pest",
+    "test:unit": "pest tests/Unit",
+    "test:feature": "pest tests/Feature",
+    "test:coverage": "pest --coverage"
   },
   "extra": {
     "class": "Kriss\\ComposerAssetsPlugin\\Plugin",

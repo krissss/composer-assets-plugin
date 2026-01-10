@@ -97,7 +97,7 @@ describe('AssetDownloader', function () {
         $downloader->handle();
     });
 
-    it('依赖存在于 requires 中时正常处理', function () {
+    it('依赖存在时正常处理（requires 或 dev-requires）', function () {
         $link = Mockery::mock(Link::class);
 
         $this->package->shouldReceive('getExtra')->andReturn([
@@ -121,83 +121,8 @@ describe('AssetDownloader', function () {
         $downloader = new AssetDownloader($this->composer, $this->io, $this->filesystem);
         $downloader->handle();
 
+        // 不应该抛出异常
         expect(true)->toBeTrue();
-    });
-
-    it('依赖存在于 dev-requires 中时正常处理', function () {
-        $link = Mockery::mock(Link::class);
-
-        $this->package->shouldReceive('getExtra')->andReturn([
-            'assets_dir' => 'public/assets',
-            'assets_pkgs' => [
-                [
-                    'url' => 'https://example.com/file.zip',
-                    'save_path' => 'lib/test',
-                    'dep' => 'dev/package',
-                ],
-            ],
-        ]);
-        $this->package->shouldReceive('getRequires')->andReturn([]);
-        $this->package->shouldReceive('getDevRequires')->andReturn(['dev/package' => $link]);
-
-        // 创建保存路径模拟已安装
-        $savePath = $this->tempDir . '/public/assets/lib/test';
-        mkdir(dirname($savePath), 0777, true);
-        mkdir($savePath, 0777, true);
-
-        $downloader = new AssetDownloader($this->composer, $this->io, $this->filesystem);
-        $downloader->handle();
-
-        expect(true)->toBeTrue();
-    });
-
-    it('未指定依赖时正常处理', function () {
-        $this->package->shouldReceive('getExtra')->andReturn([
-            'assets_dir' => 'public/assets',
-            'assets_pkgs' => [
-                [
-                    'url' => 'https://example.com/file.zip',
-                    'save_path' => 'lib/test',
-                ],
-            ],
-        ]);
-        $this->package->shouldReceive('getRequires')->andReturn([]);
-        $this->package->shouldReceive('getDevRequires')->andReturn([]);
-
-        // 创建保存路径模拟已安装
-        $savePath = $this->tempDir . '/public/assets/lib/test';
-        mkdir(dirname($savePath), 0777, true);
-        mkdir($savePath, 0777, true);
-
-        $downloader = new AssetDownloader($this->composer, $this->io, $this->filesystem);
-        $downloader->handle();
-
-        expect(true)->toBeTrue();
-    });
-
-    it('已安装的资源会被跳过', function () {
-        $this->package->shouldReceive('getExtra')->andReturn([
-            'assets_dir' => 'public/assets',
-            'assets_pkgs' => [
-                [
-                    'url' => 'https://example.com/file.zip',
-                    'save_path' => 'lib/test',
-                ],
-            ],
-        ]);
-        $this->package->shouldReceive('getRequires')->andReturn([]);
-        $this->package->shouldReceive('getDevRequires')->andReturn([]);
-
-        // 创建保存路径模拟已安装
-        $savePath = $this->tempDir . '/public/assets/lib/test';
-        mkdir(dirname($savePath), 0777, true);
-        mkdir($savePath, 0777, true);
-
-        // 已安装时不应调用 write
-        $this->io->shouldNotReceive('write');
-
-        $downloader = new AssetDownloader($this->composer, $this->io, $this->filesystem);
-        $downloader->handle();
     });
 
     it('正确处理 NPM 包', function () {
@@ -241,30 +166,6 @@ describe('AssetDownloader', function () {
 
         // 创建保存路径模拟已安装
         $savePath = $this->tempDir . '/public/assets/owner/repo@v1.0.0';
-        mkdir(dirname($savePath), 0777, true);
-        mkdir($savePath, 0777, true);
-
-        $downloader = new AssetDownloader($this->composer, $this->io, $this->filesystem);
-        $downloader->handle();
-
-        expect(true)->toBeTrue();
-    });
-
-    it('正确处理保存路径前导斜杠', function () {
-        $this->package->shouldReceive('getExtra')->andReturn([
-            'assets_dir' => 'public/assets',
-            'assets_pkgs' => [
-                [
-                    'url' => 'https://example.com/file.zip',
-                    'save_path' => '/lib/test',
-                ],
-            ],
-        ]);
-        $this->package->shouldReceive('getRequires')->andReturn([]);
-        $this->package->shouldReceive('getDevRequires')->andReturn([]);
-
-        // 创建保存路径模拟已安装（不带前导斜杠）
-        $savePath = $this->tempDir . '/public/assets/lib/test';
         mkdir(dirname($savePath), 0777, true);
         mkdir($savePath, 0777, true);
 

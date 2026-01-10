@@ -34,13 +34,15 @@ describe('MockPackage', function () {
     });
 
     it('不支持的归档格式抛出异常', function () {
-        expect(fn() => new MockPackage('https://example.com/file.rar'))
-            ->toThrow(InvalidArgumentException::class, 'Failed to determine archive type for file.rar');
+        expect(function () {
+            new MockPackage('https://example.com/file.rar');
+        })->toThrow(InvalidArgumentException::class, 'Failed to determine archive type for file.rar');
     });
 
     it('没有扩展名时抛出异常', function () {
-        expect(fn() => new MockPackage('https://example.com/file'))
-            ->toThrow(InvalidArgumentException::class, 'Failed to determine archive type for file');
+        expect(function () {
+            new MockPackage('https://example.com/file');
+        })->toThrow(InvalidArgumentException::class, 'Failed to determine archive type for file');
     });
 
     it('正确处理 NPM 包的复杂 URL', function () {

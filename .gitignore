@@ -3,3 +3,7 @@
 composer.lock
 .phpunit.result.cache
 .claude/*.local*
+
+# Test
+tests/runtime/
+tests/fixtures/packages/
