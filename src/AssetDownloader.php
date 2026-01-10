@@ -21,7 +21,8 @@ class AssetDownloader
         $this->composer = $composer;
         $this->io = $io;
         $this->filesystem = $filesystem;
-        $this->extra = new ExtraDTO($this->composer->getPackage()->getExtra());
+        $config = (new ConfigLoader($composer))->load();
+        $this->extra = new ExtraDTO($config);
     }
 
     /**

@@ -23,6 +23,10 @@ composer require kriss/composer-assets-plugin
 
 ### 2. Configure the resources that need to be downloaded
 
+You can configure assets in two ways:
+
+#### Method 1: Configure in composer.json (Traditional)
+
 Configure 'composer. json' in the root directory of the project and add the following configuration (without comments):
 
 ```json5
@@ -63,6 +67,66 @@ Configure 'composer. json' in the root directory of the project and add the foll
   }
 }
 ```
+
+#### Method 2: Use External Config File (Recommended)
+
+For better maintainability, you can use an external configuration file:
+
+**Step 1:** Add `assets-config` to composer.json:
+
+```json5
+{
+  "extra": {
+    "assets-config": "assets.config.php" // or "assets.config.json"
+  }
+}
+```
+
+**Step 2:** Create the config file in your project root:
+
+**Option A: PHP Config (assets.config.php)**
+
+```php
+<?php
+
+return [
+    'assets-dir' => 'public/assets',
+    'assets-pkgs' => [
+        [
+            'type' => 'npm',
+            'name' => 'vue',
+            'version' => '3.4.0',
+            'save-path' => 'vue',
+            'only-files' => ['dist/vue.global.js'],
+        ],
+        [
+            'type' => 'github',
+            'name' => 'twbs/bootstrap',
+            'version' => 'v5.3.2',
+            'save-path' => 'bootstrap',
+        ],
+    ],
+];
+```
+
+**Option B: JSON Config (assets.config.json)**
+
+```json
+{
+  "assets-dir": "public/assets",
+  "assets-pkgs": [
+    {
+      "type": "npm",
+      "name": "vue",
+      "version": "3.4.0",
+      "save-path": "vue",
+      "only-files": ["dist/vue.global.js"]
+    }
+  ]
+}
+```
+
+> **Note:** You can use both `assets_dir` (snake_case) or `assets-dir` (kebab-case) in config files.
 
 ### 3. Execute Download
 

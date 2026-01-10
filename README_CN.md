@@ -22,6 +22,10 @@ composer require kriss/composer-assets-plugin
 
 ### 2. 配置需要下载的资源
 
+有两种配置方式：
+
+#### 方式一：在 composer.json 中配置（传统方式）
+
 配置项目根目录下的 `composer.json`，添加如下配置（去掉注释）：
 
 ```json5
@@ -62,6 +66,66 @@ composer require kriss/composer-assets-plugin
   }
 }
 ```
+
+#### 方式二：使用外部配置文件（推荐）
+
+为了更好的可维护性，可以使用外部配置文件：
+
+**第一步：** 在 composer.json 中添加 `assets-config` 配置：
+
+```json5
+{
+  "extra": {
+    "assets-config": "assets.config.php" // 或 "assets.config.json"
+  }
+}
+```
+
+**第二步：** 在项目根目录创建配置文件：
+
+**选项 A：PHP 配置文件（assets.config.php）**
+
+```php
+<?php
+
+return [
+    'assets-dir' => 'public/assets',
+    'assets-pkgs' => [
+        [
+            'type' => 'npm',
+            'name' => 'vue',
+            'version' => '3.4.0',
+            'save-path' => 'vue',
+            'only-files' => ['dist/vue.global.js'],
+        ],
+        [
+            'type' => 'github',
+            'name' => 'twbs/bootstrap',
+            'version' => 'v5.3.2',
+            'save-path' => 'bootstrap',
+        ],
+    ],
+];
+```
+
+**选项 B：JSON 配置文件（assets.config.json）**
+
+```json
+{
+  "assets-dir": "public/assets",
+  "assets-pkgs": [
+    {
+      "type": "npm",
+      "name": "vue",
+      "version": "3.4.0",
+      "save-path": "vue",
+      "only-files": ["dist/vue.global.js"]
+    }
+  ]
+}
+```
+
+> **注意：** 配置文件中可以使用 `assets_dir`（下划线）或 `assets-dir`（连字符）两种格式。
 
 ### 3. 执行下载
 
