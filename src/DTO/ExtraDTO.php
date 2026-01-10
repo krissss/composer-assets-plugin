@@ -7,20 +7,20 @@ class ExtraDTO extends BaseDTO
     /**
      * Asset save default path，for all pkgs
      * relative to vendor dir
-     * @var string
      */
-    public $assets_dir = '';
+    public string $assets_dir = '';
+
     /**
      * asset pkg
      * @var AssetPkgDTO[]
      */
-    public $assets_pkgs = [];
+    public array $assets_pkgs = [];
 
     /**
      * type map
-     * @var string[]
+     * @var array<string, string>
      */
-    private $assetPkgTypeMap = [
+    private array $assetPkgTypeMap = [
         'url' => AssetPkgDTO::class,
         'npm' => AssetPkgNpmDTO::class,
         'github' => AssetPkgGithubDTO::class,
@@ -30,9 +30,6 @@ class ExtraDTO extends BaseDTO
     {
         parent::__construct($attrs);
 
-        $this->assets_pkgs = array_map(function (array $asset) {
-            $assetClass = $this->assetPkgTypeMap[$asset['type'] ?? 'url'] ?? AssetPkgDTO::class;
-            return new $assetClass($asset);
-        }, $this->assets_pkgs);
+        $this->assets_pkgs = array_map(fn (array $asset): AssetPkgDTO => new ($this->assetPkgTypeMap[$asset['type'] ?? 'url'] ?? AssetPkgDTO::class)($asset), $this->assets_pkgs);
     }
 }

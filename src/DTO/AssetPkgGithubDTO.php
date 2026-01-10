@@ -6,14 +6,13 @@ class AssetPkgGithubDTO extends AssetPkgDTO
 {
     /**
      * github repo name
-     * @var string
      */
-    public $name = '';
+    public string $name = '';
+
     /**
      * github tag version
-     * @var string
      */
-    public $version = '';
+    public string $version = '';
 
     public function __construct(array $attrs)
     {

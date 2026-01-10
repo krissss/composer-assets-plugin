@@ -13,10 +13,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        php: ['7.1', '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
         dependencies: [highest]
         include:
-          - php: '7.1'
+          - php: '7.4'
             dependencies: lowest
             os: ubuntu-latest
 
@@ -52,7 +52,11 @@ jobs:
 
       - name: Install dependencies
         run: |
-          composer update --no-interaction --no-progress --prefer-${{ matrix.dependencies }}
+          if [ "${{ matrix.dependencies }}" = "lowest" ]; then
+            composer update --no-interaction --no-progress --prefer-lowest
+          else
+            composer update --no-interaction --no-progress
+          fi
 
       - name: Execute tests
         run: composer test

@@ -6,7 +6,7 @@ use Composer\Package\Package;
 
 class MockPackage extends Package
 {
-    public function __construct($url)
+    public function __construct(string $url)
     {
         $urlName = strtr($url, [
             'https://' => '',
@@ -21,7 +21,7 @@ class MockPackage extends Package
         $this->setInstallationSource('dist');
     }
 
-    protected function parseDistType($url): string
+    protected function parseDistType(string $url): string
     {
         $parts = parse_url($url);
         $filename = pathinfo($parts['path'], PATHINFO_BASENAME);

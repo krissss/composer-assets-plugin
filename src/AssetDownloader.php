@@ -10,10 +10,11 @@ use Throwable;
 
 class AssetDownloader
 {
-    private $composer;
-    private $io;
-    private $filesystem;
-    private $extra;
+    private Composer $composer;
+    private IOInterface $io;
+    private Filesystem $filesystem;
+    private ExtraDTO $extra;
+    private ?array $_deps = null;
 
     public function __construct(Composer $composer, IOInterface $io, Filesystem $filesystem)
     {
@@ -66,8 +67,6 @@ class AssetDownloader
 
         return $this->filesystem->normalizePath($vendorDir . '/../' . $this->extra->assets_dir);
     }
-
-    private $_deps = null;
 
     /**
      * check dep

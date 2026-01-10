@@ -6,14 +6,13 @@ class AssetPkgNpmDTO extends AssetPkgDTO
 {
     /**
      * npm package name
-     * @var string
      */
-    public $name = '';
+    public string $name = '';
+
     /**
      * npm package version
-     * @var string
      */
-    public $version = '';
+    public string $version = '';
 
     public function __construct(array $attrs)
     {

@@ -6,25 +6,25 @@ class AssetPkgDTO extends BaseDTO
 {
     /**
      * download url
-     * @var string
      */
-    public $url = '';
+    public string $url = '';
+
     /**
      * path to save
      * relative to extra['assets-dir']
-     * @var string
      */
-    public $save_path = '';
+    public string $save_path = '';
+
     /**
      * which composer require/require-dev dependent
      * skip install if dep not exist in require/require-dev
-     * @var string
      */
-    public $dep = '';
+    public string $dep = '';
+
     /**
      * only need files after download
      * support fileNames and path
-     * @var array
+     * @var array<string>
      */
-    public $only_files = [];
+    public array $only_files = [];
 }
